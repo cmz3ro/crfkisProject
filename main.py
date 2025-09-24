@@ -1,0 +1,76 @@
+from flask import Flask,render_template,url_for,redirect,request,flash
+from dataBaseFunction import init_db
+
+app = Flask(__name__)
+app.config['SECRET_KEY'] = "sadasdasdqwerqwerqwerqwerqwewqerwer12312312"
+menu = {"/":"Главная",
+        "/persons":"Пользователи",
+        "##":"Список секций",
+        "#":"Расписание занятий",
+        "/registerPerson":"Добавить пользователя",
+        "/cardPerson": "Карточка пользователя"}
+
+
+
+@app.route('/testpostuser', methods=['POST'])
+def testpostuser():
+    name = request.form['name']
+    lastname = request.form['lastname']
+    surname = request.form['surname']
+    email = request.form['email']
+    phone = request.form['phone']
+    listService = request.form['listService']
+    print(listService)
+    flash('Сообщение отправлено')
+    return redirect(url_for('index'))
+    # try:
+    #     user_id = db_query(
+    #         "INSERT INTO users (name, email) VALUES (?, ?)",
+    #         (data['name'], data['email'])
+    #     )
+    #     return jsonify({'id': user_id, 'name': data['name'], 'email': data['email']}), 201
+    # except sqlite3.IntegrityError:
+    #     return jsonify({'error': 'Email уже существует'}), 400
+
+week = [[0, 0, 1, 2, 3, 4, 5], [6, 7, 8, 9, 10, 11, 12], [13, 14, 15, 16, 17, 18, 19], [20, 21, 22, 23, 24, 25, 26], [27, 28, 29, 30, 31, 0, 0]]
+
+
+@app.route("/createdatabase")
+def createDataBase():
+    init_db()
+    return redirect(url_for("index.html"))
+
+@app.route("/")
+def index():
+    activ_menu = url_for('index')
+    return render_template("index.html",menu=menu,title="General page",activ_menu=activ_menu)
+
+@app.route("/about")
+def about():
+    return render_template("about.html",menu=menu,title="About page")
+
+@app.route("/registerPerson")
+def registerPerson():
+    activ_menu = url_for('registerPerson')
+    return render_template("registerPerson.html",menu=menu,title="RegisterPerson",activ_menu=activ_menu)
+
+@app.route("/cardPerson")
+def cardPerson():
+    activ_menu = url_for('cardPerson')
+    return render_template("cardPerson.html",weeks=week,title="Card person",menu=menu,activ_menu=activ_menu)
+
+@app.route("/persons")
+def persons():
+    activ_menu = url_for('persons')
+    return render_template("persons.html",menu=menu,activ_menu=activ_menu)
+
+@app.route("/profile/<username>")
+def profile(username):
+    return f"Пользыватель: {username}"
+
+# with app.test_request_context():
+#     print(url_for('index'))
+#     print(url_for('about'))
+
+if __name__ == "__main__":
+    app.run(debug=True)

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+ 
+{% block content %}
+{{ super() }}
+
+
+<div class="container text-center">
+
+  <div class="row border border-black">
+    <div class="col-3">
+        <div class="row" >
+            <a href="">hello</a>
+         </div>
+        <div class="row" >
+            <a href="">hello</a>
+         </div>
+        <div class="row" >
+            <a href="">hello</a>
+         </div>
+        <div class="row" >
+            <a href="">hello</a>
+         </div>
+        <div class="row" >
+            <a href="">hello</a>
+         </div>
+    </div>
+    <div class="col-9">
+         <form class="d-flex" role="search">
+            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+            <button class="btn btn-outline-success" type="submit">Search</button>
+         </form>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
