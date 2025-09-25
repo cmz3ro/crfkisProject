@@ -5,6 +5,9 @@
 
 
  <div class="container">
+    {% for msg in get_flashed_messages() %}
+        <div >{{msg}}</div>
+    {% endfor %}
     <form action="/testpostuser" method="POST">
         <div class="mb-1 col-8">
             <label class="form-label">Имя</label>
@@ -28,11 +31,11 @@
         </div>
         <div class="mb-1 col-8">
             <label class="form-label">Адрес проживания</label>
-            <input type="text" class="form-control">
+            <input type="text" name="address" class="form-control">
         </div>
         <div class="mb-5 col-8">
             <label class="form-label">Наименование улуги</label>
-            <select class="form-select" name="listService" >
+            <select class="form-select" name="room" >
                 <option value="1">Тренажерный зал</option>
                 <option value="2">Бокс</option>
                 <option value="3">Фитнес</option>

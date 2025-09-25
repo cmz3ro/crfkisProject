@@ -1,5 +1,5 @@
-from flask import Flask,render_template,url_for,redirect,request,flash
-from dataBaseFunction import init_db
+from flask import Flask,render_template,url_for,redirect,request,flash,jsonify
+from dataBaseFunction import init_db,db_query,create_user
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = "sadasdasdqwerqwerqwerqwerqwewqerwer12312312"
@@ -14,15 +14,37 @@ menu = {"/":"Главная",
 
 @app.route('/testpostuser', methods=['POST'])
 def testpostuser():
-    name = request.form['name']
-    lastname = request.form['lastname']
-    surname = request.form['surname']
-    email = request.form['email']
-    phone = request.form['phone']
-    listService = request.form['listService']
-    print(listService)
-    flash('Сообщение отправлено')
-    return redirect(url_for('index'))
+    if request.method == 'POST':
+
+        name = request.form['name']
+        lastname = request.form['lastname']
+        surname = request.form['surname']
+        email = request.form['email']
+        phone = request.form['phone']
+        room = request.form['room']
+        address = request.form['address']
+        # listAddUser = [name,lastname,surname,email,phone,room]
+
+        dictAddUser = {
+            "name":name,
+            "lastname":lastname,
+            "surname": surname,
+            "phone": phone,
+            "email": email,
+            "address": address,
+            "room":room
+        }
+        print(dictAddUser)
+        db_query("INSERT INTO users (name,lastname, surname, phone, email, address, room ) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (dictAddUser['name'], dictAddUser['lastname'],
+             dictAddUser['surname'], dictAddUser['phone'],
+             dictAddUser['email'], dictAddUser['address'],
+             dictAddUser['room'],
+             )
+        )
+        flash('Сообщение отправлено')
+        return redirect(url_for('registerPerson'))
+    return "Ошибка страницы"
     # try:
     #     user_id = db_query(
     #         "INSERT INTO users (name, email) VALUES (?, ?)",
@@ -38,7 +60,7 @@ week = [[0, 0, 1, 2, 3, 4, 5], [6, 7, 8, 9, 10, 11, 12], [13, 14, 15, 16, 17, 18
 @app.route("/createdatabase")
 def createDataBase():
     init_db()
-    return redirect(url_for("index.html"))
+    return redirect(url_for("index"))
 
 @app.route("/")
 def index():

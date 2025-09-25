@@ -16,8 +16,10 @@ def init_db():
             name TEXT NOT NULL,
             lastname TEXT NOT NULL,
             surname TEXT NOT NULL,            
+            phone TEXT NOT NULL,
             email TEXT,
-            phone TEXT NOT NULL
+            address TEXT,
+            room TEXT
         )
     ''')
     conn.commit()
@@ -49,7 +51,7 @@ def create_user():
     data = request.json
     try:
         user_id = db_query(
-            "INSERT INTO users (name, email) VALUES (?, ?)",
+            "INSERT INTO users (name,lastname, surname, phone, email, address, room ) VALUES (?, ?)",
             (data['name'], data['email'])
         )
         return jsonify({'id': user_id, 'name': data['name'], 'email': data['email']}), 201
