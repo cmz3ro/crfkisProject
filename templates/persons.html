@@ -8,9 +8,16 @@
 
   <div class="row border border-black">
     <div class="col-3">
+
+        {% for user in users%}
+
+
+
+
         <div class="row" >
-            <a href="">hello</a>
+            <a href="">{{ user[1]}} {{ user[2]}} {{ user[3]}}</a>
          </div>
+         {% endfor %}
         <div class="row" >
             <a href="">hello</a>
          </div>

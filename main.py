@@ -1,5 +1,7 @@
 from flask import Flask,render_template,url_for,redirect,request,flash,jsonify
 from dataBaseFunction import init_db,db_query,get_users
+import calendar
+
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = "sadasdasdqwerqwerqwerqwerqwewqerwer12312312"
@@ -66,17 +68,50 @@ def registerPerson():
     activ_menu = url_for('registerPerson')
     return render_template("registerPerson.html",menu=menu,title="RegisterPerson",activ_menu=activ_menu)
 
-@app.route("/cardPerson")
+
+@app.route("/cardPerson1", methods=['POST'])
+def cardPerson1():
+    if request.method == 'POST':
+        # pass
+        year = request.form['year']
+        month = request.form['month']
+        print(year)
+        print(month)
+        cal = calendar.monthcalendar(int(year), int(month))
+        print(cal)
+        activ_menu = url_for('cardPerson')
+    return render_template("cardPerson.html", weeks=cal , title="Card person", menu=menu, activ_menu=activ_menu)
+
+@app.route("/cardPerson" )
 def cardPerson():
+        # if request.method == 'POST':
+        #     year = request.form['year']
+        #     month = request.form['month']
+        #     cal = calendar.monthcalendar(year, month)
+        #     print(cal)
+        #     activ_menu = url_for('cardPerson')
+        #     return render_template("cardPerson.html", weeks=cal , title="Card person", menu=menu, activ_menu=activ_menu)
     activ_menu = url_for('cardPerson')
     return render_template("cardPerson.html",weeks=week,title="Card person",menu=menu,activ_menu=activ_menu)
 
 @app.route("/persons")
 def persons():
     users = db_query("SELECT * FROM users", fetch=True)
-    print(users)
+
     activ_menu = url_for('persons')
-    return render_template("persons.html",menu=menu,activ_menu=activ_menu)
+    # dictUsers = {
+    #     "id": {
+    #         "name": name,
+    #         "lastname": lastname,
+    #         "surname": surname,
+    #         "phone": phone,
+    #         "email": email,
+    #         "address": address,
+    #         "room": room
+    #     }
+    #
+    # }
+    return render_template("persons.html",menu=menu,activ_menu=activ_menu,users=users)
 
 @app.route("/profile/<username>")
 def profile(username):
