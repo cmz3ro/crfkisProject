@@ -1,5 +1,5 @@
 from flask import Flask,render_template,url_for,redirect,request,flash,jsonify
-from dataBaseFunction import init_db,db_query,create_user
+from dataBaseFunction import init_db,db_query,get_users
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = "sadasdasdqwerqwerqwerqwerqwewqerwer12312312"
@@ -11,11 +11,10 @@ menu = {"/":"Главная",
         "/cardPerson": "Карточка пользователя"}
 
 
-
+#Добавляем запить в БД
 @app.route('/testpostuser', methods=['POST'])
 def testpostuser():
     if request.method == 'POST':
-
         name = request.form['name']
         lastname = request.form['lastname']
         surname = request.form['surname']
@@ -24,7 +23,6 @@ def testpostuser():
         room = request.form['room']
         address = request.form['address']
         # listAddUser = [name,lastname,surname,email,phone,room]
-
         dictAddUser = {
             "name":name,
             "lastname":lastname,
@@ -45,14 +43,6 @@ def testpostuser():
         flash('Сообщение отправлено')
         return redirect(url_for('registerPerson'))
     return "Ошибка страницы"
-    # try:
-    #     user_id = db_query(
-    #         "INSERT INTO users (name, email) VALUES (?, ?)",
-    #         (data['name'], data['email'])
-    #     )
-    #     return jsonify({'id': user_id, 'name': data['name'], 'email': data['email']}), 201
-    # except sqlite3.IntegrityError:
-    #     return jsonify({'error': 'Email уже существует'}), 400
 
 week = [[0, 0, 1, 2, 3, 4, 5], [6, 7, 8, 9, 10, 11, 12], [13, 14, 15, 16, 17, 18, 19], [20, 21, 22, 23, 24, 25, 26], [27, 28, 29, 30, 31, 0, 0]]
 
@@ -83,6 +73,8 @@ def cardPerson():
 
 @app.route("/persons")
 def persons():
+    users = db_query("SELECT * FROM users", fetch=True)
+    print(users)
     activ_menu = url_for('persons')
     return render_template("persons.html",menu=menu,activ_menu=activ_menu)
 

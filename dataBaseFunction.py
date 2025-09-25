@@ -60,11 +60,11 @@ def create_user():
 
 
 # READ - Получить всех пользователей
-@app.route('/users', methods=['GET'])
+
 def get_users():
     users = db_query("SELECT * FROM users", fetch=True)
-    users_list = [{'id': row[0], 'name': row[1], 'email': row[2]} for row in users]
-    return jsonify(users_list)
+
+    return users
 
 
 # READ - Получить одного пользователя
