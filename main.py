@@ -14,8 +14,8 @@ menu = {"/":"Главная",
 
 
 #Добавляем запить в БД
-@app.route('/testpostuser', methods=['POST'])
-def testpostuser():
+@app.route('/usercreatepost', methods=['POST'])
+def usercreatepost():
     if request.method == 'POST':
         name = request.form['name']
         lastname = request.form['lastname']
@@ -71,14 +71,40 @@ def registerPerson():
 
 @app.route("/cardPerson1", methods=['POST'])
 def cardPerson1():
+    calcList = []
+    mouthnamelist =[]
+    mouthandweek = []
     if request.method == 'POST':
         # pass
         year = request.form['year']
         month = request.form['month']
-        print(year)
-        print(month)
+        if int(month) == 13 :
+            for countMouth in range(1,13):
+                cal = calendar.monthcalendar(int(year), countMouth)
+                # print(countMouth)
+                calcList.append(cal)
+                # print(calcList)
+            # month = int(month)-1
+                mouthnamelist.append(calendar.month_name[countMouth])
+            # mouthandweek.append(mouthnamelist)
+            # mouthandweek.append(calcList)
+            # for week in calcList:
+            #     for mouth in mouthnamelist:
+            #         week.append(mouth)
+            #         print(week)
+            #         continue
+            #     continue
+            for x in range(0,12):
+                # print(calcList[x])
+                calcList[x].insert(0,mouthnamelist[x])
+            print(calcList)
+            activ_menu = url_for('cardPerson')
+            return render_template("cardPerson.html", title="Card person", menu=menu, activ_menu=activ_menu,callist=calcList)
+
+        # print(year)
+        # print(month)
         cal = calendar.monthcalendar(int(year), int(month))
-        print(cal)
+        # print(cal)
         activ_menu = url_for('cardPerson')
     return render_template("cardPerson.html", weeks=cal , title="Card person", menu=menu, activ_menu=activ_menu)
 

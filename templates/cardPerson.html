@@ -61,39 +61,14 @@
 
 
 
-
         <div class="row" >
             <table class="table table-primary"   >
 
-                <thead>
-                <tr>
-                  <th scope="col">ПН</th>
-                  <th scope="col">ВТ</th>
-                  <th scope="col">СР</th>
-                  <th scope="col">ЧТ</th>
-                  <th scope="col">ПТ</th>
-                  <th scope="col">СБ</th>
-                  <th scope="col">ВС</th>
-                </tr>
 
-                {% for week in weeks %}
-                    <tr class="table-light">
-                    {% for w in week %}
-                        {% if w > 0 %}
-                        <td ><input type="checkbox" class="btn-check" id="{{w}}" autocomplete="off">
-                        <label style="width: 60px; " class="btn btn-outline-primary" for="{{w}}">{{w}}</label></td>
-                        {% else %}
-                        <td > </td>
-                        {% endif %}
-                    {% endfor %}
-                    </tr>
-                {% endfor %}
-
-              </thead>
-
+{% for weekss in callist %}
+                <h1>{{ weekss[0] }}</h1>
             </table>
             <table class="table table-primary"   >
-
                 <thead>
                 <tr>
                   <th scope="col">ПН</th>
@@ -104,59 +79,26 @@
                   <th scope="col">СБ</th>
                   <th scope="col">ВС</th>
                 </tr>
-
-                {% for week in weeks %}
-                    <tr class="table-light">
-                    {% for w in week %}
-                        {% if w > 0 %}
-                        <td ><input type="checkbox" class="btn-check" id="{{w}}" autocomplete="off">
-                        <label style="width: 60px; " class="btn btn-outline-primary" for="{{w}}">{{w}}</label></td>
-                        {% else %}
-                        <td > </td>
+                    {% for weeks in weekss %}
+                        {% if weeks == weekss[0]%}
+                            {% else %}
+                                    <tr class="table-light">
+                                    {% for w in weeks %}
+                                        {% if w > 0 %}
+                                        <td ><input type="checkbox" class="btn-check" id="{{w}}{{ weekss[0] }}" autocomplete="off">
+                                        <label style="width: 60px; " class="btn btn-outline-primary" for="{{w}}{{ weekss[0] }}">{{w}}</label></td>
+                                        {% else %}
+                                        <td> </td>
+                                        {% endif %}
+                                    {% endfor %}
+                                    </tr>
                         {% endif %}
                     {% endfor %}
-                    </tr>
-                {% endfor %}
 
               </thead>
-
             </table>
-            <table class="table table-primary"   >
-
-                <thead>
-                <tr>
-                  <th scope="col">ПН</th>
-                  <th scope="col">ВТ</th>
-                  <th scope="col">СР</th>
-                  <th scope="col">ЧТ</th>
-                  <th scope="col">ПТ</th>
-                  <th scope="col">СБ</th>
-                  <th scope="col">ВС</th>
-                </tr>
-
-                {% for week in weeks %}
-                    <tr class="table-light">
-                    {% for w in week %}
-                        {% if w > 0 %}
-                        <td ><input type="checkbox" class="btn-check" id="{{w}}" autocomplete="off">
-                        <label style="width: 60px; " class="btn btn-outline-primary" for="{{w}}">{{w}}</label></td>
-                        {% else %}
-                        <td > </td>
-                        {% endif %}
-                    {% endfor %}
-                    </tr>
-                {% endfor %}
-
-              </thead>
-
-            </table>
-
-         </div>
+{% endfor %}
 
 
-    </div>
-
-  </div>
-</div>
 
 {% endblock %}
